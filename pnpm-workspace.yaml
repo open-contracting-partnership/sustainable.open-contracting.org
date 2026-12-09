@@ -1,5 +1,8 @@
 minimumReleaseAge: 10080
 trustPolicy: no-downgrade
+trustPolicyExclude:
+  - chromium-bidi # Published from Chromium, without provenance
 allowBuilds:
   # Chrome is installed with: pnpm exec puppeteer browsers install chrome
+  esbuild: false
   puppeteer: false
