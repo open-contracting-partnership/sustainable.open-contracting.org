@@ -28,6 +28,7 @@ jobs:
         run: for lang in en es fr; do scripts/build.sh "$lang"; done
       - run: python scripts/check_redirects.py
       - run: python scripts/check_pages.py
+      - run: python scripts/check_files.py
       - run: python scripts/check_links.py
       - run: python scripts/check_orphans.py
       - run: python scripts/check_markup.py

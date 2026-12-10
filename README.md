@@ -190,12 +190,13 @@ To fix a broken link, change the link in the linking page's Markdown, or (for a 
 
 ### Checks
 
-On each push, the `deploy.yml` workflow builds the sites, and runs `scripts/check_redirects.py`, `scripts/check_pages.py`, `scripts/check_links.py`, `scripts/check_orphans.py` and `scripts/check_markup.py`. Each fails if it finds a problem, as does the build on invalid front matter, a Liquid syntax error or an unknown filter. To run the checks locally, after building the sites with `scripts/build.sh`:
+On each push, the `deploy.yml` workflow builds the sites, and runs `scripts/check_redirects.py`, `scripts/check_pages.py`, `scripts/check_files.py`, `scripts/check_links.py`, `scripts/check_orphans.py` and `scripts/check_markup.py`. Each fails if it finds a problem, as does the build on invalid front matter, a Liquid syntax error or an unknown filter. To run the checks locally, after building the sites with `scripts/build.sh`:
 
 ```bash
 uvx pre-commit run --all-files
 uv run scripts/check_redirects.py
 uv run scripts/check_pages.py
+uv run scripts/check_files.py
 uv run scripts/check_links.py
 uv run scripts/check_orphans.py
 uv run scripts/check_markup.py
@@ -219,7 +220,11 @@ Use `pa11y.mobile.js` for the mobile viewport, and set `PA11Y_INCLUDE_WARNINGS=1
 
 `scripts/check_orphans.py` checks that links reach every page from the home page, except the pages in its `EXCEPTIONS`, which must match pages that aren't reachable. When fixing one, remove it from the list.
 
-`scripts/check_pages.py` checks that each page's permalink is its file's path and unique, that it has a title, that its cover and icon are files, and that each path in `_data/translations.yml` is a page, on one line. In the built sites, it checks that the files in `/assets/` that pages refer to exist, that each file in `/assets/` is used by some site's pages, stylesheets or templates, that the sitemap's URLs are pages, and that the search index has every page with content.
+`scripts/check_pages.py` checks that each page's permalink is its file's path and unique, that it has a title, that its cover and icon are files, and that each path in `_data/translations.yml` is a page, on one line. In the built sites, it checks that the sitemap's URLs are pages, and that the search index has every page with content.
+
+`scripts/check_files.py` checks that each file in `/assets/` is used by some site's pages, stylesheets or templates.
+
+`scripts/check_links.py` checks that links resolve: `href`, `src` and `content` attributes in pages, and `url()` and `sourceMappingURL` in stylesheets.
 
 `scripts/check_markup.py` checks the built pages' text for Markdown, Liquid and HTML syntax that didn't render, links whose text starts or ends with a space or punctuation (which belongs outside the link, except `?` and `!`, and except at the end of a link that is a whole block or sentence, like a reference in a list, or that ends with an abbreviation), bold or italics without words, bold or italics that only spaces separate from the next bold or italics (which can be one span), and non-breaking spaces at the end of a line or block.
 
