@@ -157,12 +157,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  base64
-  bigdecimal
-  csv
   jekyll (~> 4.4)
-  logger
-  webrick
 
 CHECKSUMS
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
@@ -234,4 +229,4 @@ CHECKSUMS
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
 
 BUNDLED WITH
-  4.0.11
+  4.0.23
